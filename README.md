@@ -140,11 +140,11 @@ Across **10,032 hospital-condition evaluations** (`2,705` hospitals), **48.45% (
 | **Heart Failure** | 2,542 | `1.0015` | `1.3606` | 48.94% | **4,834** | \$10,065.00 |
 | **Coronary Artery Bypass (CABG)** | 620 | `0.9957` | `1.4237` | 46.61% | 327 | \$41,361.06 |
 
-```html
+html
 <p align="center">
   <img src="images/condition_readmission_burden.png" alt="Estimated Avoidable Readmissions and ERR Benchmark Deviation by Condition" width="850">
 </p>
-```
+
 
 **Business Implication:** Penalty breadth and outlier severity represent distinct operational risks. Broad transitional-care protocols should prioritize **Heart Failure, Pneumonia, and AMI** where systemic exposure and patient volume are largest, while **Hip & Knee Replacement** warrants targeted surgical-pathway audits at severe outlier facilities.
 
