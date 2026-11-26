@@ -2,7 +2,7 @@
 
 **Project type:** Volunteer healthcare data analytics engagement
 
-**Reporting scope:** CMS Medicare Inpatient Utilization & Payment Data + CMS Hospital Readmissions Reduction Program (HRRP; `10,032` hospital-condition pairs across `2,705` U.S. hospitals and `51` jurisdictions; HRRP window July 2021 – June 2024)
+**Reporting scope:** CMS Medicare Inpatient Utilization & Payment Data + CMS Hospital Readmissions Reduction Program (HRRP; `10,032` hospital-condition pairs across `2,705` U.S. hospitals and `51` jurisdictions; HRRP window July 2021 - June 2024)
 
 **Business context:** Evaluating 30-day excess hospital readmission burdens across six CMS-tracked conditions and testing whether higher Medicare reimbursement buys better clinical outcomes
 
@@ -27,7 +27,7 @@
 
 ## 1. Project Overview
 
-Under the Centers for Medicare & Medicaid Services (CMS) Diagnosis Related Group (DRG) payment model, hospitals receive a fixed reimbursement per discharge regardless of length of stay—creating financial pressure for early discharge. When patients return within 30 days, CMS pays twice for the same episode of care and penalizes underperforming hospitals under the **Hospital Readmissions Reduction Program (HRRP)** whenever their **Excess Readmission Ratio (ERR)** exceeds `1.0000`.
+Under the Centers for Medicare & Medicaid Services (CMS) Diagnosis Related Group (DRG) payment model, hospitals receive a fixed reimbursement per discharge regardless of length of stay, creating financial pressure for early discharge. When patients return within 30 days, CMS pays twice for the same episode of care and penalizes underperforming hospitals under the **Hospital Readmissions Reduction Program (HRRP)** whenever their **Excess Readmission Ratio (ERR)** exceeds `1.0000`.
 
 This investigation combines **Python (`pandas`, `numpy`)** for data auditing and privacy-suppression handling, **T-SQL** for resolving DRG-to-condition grain mismatches and benchmarking hospital performance, and a **3-page Power BI Executive Dashboard** to isolate where avoidable readmissions cluster and whether higher Medicare spending actually improves patient outcomes.
 
@@ -42,7 +42,7 @@ CareMetrics Analytics Initiative partnered with clinical operations stakeholders
 | Diagnostic Question | Key Metric in Dataset | Analytical Objective |
 | :--- | :--- | :--- |
 | **1. Condition & Hospital Burden** | **48.45% penalized records (`4,861 / 10,032`)** | Identify which of the 6 HRRP conditions and which individual facilities drive the highest penalty exposure and absolute avoidable readmission counts |
-| **2. Systemic Repeat Offenders** | **Multi-condition ERR > 1.0 (`4–6` conditions)** | Distinguish isolated procedure outliers from hospitals failing across multiple clinical service lines simultaneously |
+| **2. Systemic Repeat Offenders** | **Multi-condition ERR > 1.0 (`4-6` conditions)** | Distinguish isolated procedure outliers from hospitals failing across multiple clinical service lines simultaneously |
 | **3. Geographic Concentration** | **MA (`1.0350` ERR) vs. UT/ID (`~0.94` ERR)** | Determine whether elevated readmissions reflect isolated hospital issues or regional transitional-care gaps |
 | **4. Cost vs. Outcome Efficiency** | **Pearson $r = -0.0313$ ($p = 0.0017$)** | Test whether higher average Medicare payment per discharge correlates with lower 30-day excess readmission rates |
 
@@ -112,13 +112,9 @@ combined_master (10,032 Hospital × Condition Pairs | 2,705 Hospitals | 51 Juris
 
 ## 4. Executive Summary
 
-Across **10,032 hospital-condition evaluations** (`2,705` hospitals), **48.45% (`4,861` records)** exceed the CMS `1.0000` Excess Readmission Ratio threshold, generating **11,964 estimated avoidable 30-day readmissions** at a national average Medicare payment of **\$12,010.63** (volume-weighted; `\$12,300` unweighted across evaluations).
+Across **10,032 hospital-condition evaluations** (`2,705` hospitals), **48.45% (`4,861` records)** exceed the CMS `1.0000` Excess Readmission Ratio threshold, generating **11,964 estimated avoidable 30-day readmissions** at a national average Medicare payment of **\$12,010.63** (volume-weighted; `\$12,300` unweighted across evaluations). Diagnostic modeling separates high-volume systemic burden from isolated outlier severity: **Heart Failure (`4,834` avoidable readmissions)** and **Pneumonia (`4,421`)** drive **77.4% of all estimated avoidable readmissions** nationwide due to patient volume, whereas **Heart Attack (AMI)** carries the widest penalty exposure (**50.12%** of hospitals penalized) and **Hip & Knee Replacement** exhibits the most extreme single-facility outlier (**1.6297 ERR**). Meanwhile, evaluating cost against clinical quality reveals that higher Medicare reimbursement does not buy better readmission outcomes, accounting for less than 0.1% of the difference in hospital readmission performance nationwide, meaning higher spending fails to translate into fewer patient returns. Across all six tracked conditions, only **Hip & Knee Replacement** shows a consistent, measurable link between higher reimbursement and lower readmissions.
 
-Diagnostic analysis separates **high-volume systemic burden** from **isolated outlier severity** and resolves the core cost-efficiency question:
-1. **Volume vs. Severity Divergence:** **Heart Failure (`4,834` avoidable readmissions)** and **Pneumonia (`4,421`)** account for **77.4% of all estimated avoidable readmissions** nationwide due to massive patient volume, while **Heart Attack (AMI)** carries the highest penalty breadth (**50.12%** of hospitals penalized) and **Hip & Knee Replacement** exhibits the worst single-facility outlier (**1.6297 ERR**).
-2. **Spending Does Not Buy Better Outcomes:** Across all `10,032` hospital-condition pairs, Medicare reimbursement shows **virtually zero correlation with readmission performance** ($r = -0.0313$, $p = 0.0017$, explaining $<0.1\%$ of variance; Spearman $\rho = -0.0124$, $p = 0.21$). Only **Hip & Knee Replacement** demonstrates a modest cost-outcome link ($r = -0.1296$, $p < 0.0001$).
-
-**Decision:** Shift clinical quality interventions from single-metric `ERR` rankings to **volume-weighted avoidable readmission targets** (led by multi-condition repeat offenders in **Florida, California, New York, Massachusetts, and New Jersey**), and audit **High-Cost / Poor-Outcome** providers—particularly in **Hip & Knee Replacement**—where excess Medicare expenditure yields no clinical return.
+**Strategic Recommendation:** Clinical operations leadership should prioritize readmission reduction initiatives around **volume-weighted avoidable readmission counts** rather than single-metric `ERR` rankings, focusing first on multi-condition repeat offenders in **Florida, California, New York, Massachusetts, and New Jersey**, while auditing **High-Cost / Poor-Outcome** providers, particularly in **Hip & Knee Replacement**, where excess Medicare expenditure yields no measurable clinical return.
 
 [Back to Table of Contents](#table-of-contents)
 
@@ -132,7 +128,7 @@ Diagnostic analysis separates **high-volume systemic burden** from **isolated ou
 * **Key Findings:**
   * **High-Volume Drivers (`Heart Failure` & `Pneumonia`):** Measured across `2,542` and `2,526` hospitals respectively, Heart Failure (`4,834` avoidable readmissions) and Pneumonia (`4,421` avoidable readmissions) generate more than three-quarters of total national avoidable readmission volume despite modest national mean ERRs (`1.0015` and `1.0018`).
   * **Highest Penalty Breadth (`AMI`):** Over half of all evaluated hospitals treating **Heart Attack (AMI)** are actively penalized (**50.12%** above `1.0000` ERR), ahead of Heart Failure (**48.94%**) and COPD (**48.88%**).
-  * **Worst Outlier Severity (`Hip & Knee Replacement`):** Carries the highest national mean ERR (**1.0037**) and the most extreme single-hospital outlier in the dataset (**1.6297 ERR**—nearly 63% above expected readmissions).
+  * **Worst Outlier Severity (`Hip & Knee Replacement`):** Carries the highest national mean ERR (**1.0037**) and the most extreme single-hospital outlier in the dataset (**1.6297 ERR**, nearly 63% above expected readmissions).
   * **Procedural Benchmark (`CABG`):** Coronary Artery Bypass Grafting ranks best on both national mean ERR (**0.9957**) and penalty exposure (**46.61%**) across `620` specialized surgical centers.
 
 | Condition | Hospitals Measured | National Avg ERR | Worst Facility ERR | % Hospitals Penalized (`ERR > 1.0`) | Est. Avoidable Readmissions | Volume-Weighted Avg Medicare Payment |
@@ -158,10 +154,10 @@ Diagnostic analysis separates **high-volume systemic burden** from **isolated ou
 
 * **Question:** Which individual hospitals rank worst on `ERR`, and how does that list change when ranked by absolute avoidable readmissions?
 * **Key Findings:**
-  * **High-Volume Compounding (`Adventhealth Orlando, FL`):** Posts moderate ERRs (`1.145` in Heart Failure; `1.141` in Pneumonia) across massive cohorts (`3,487` and `3,588` HRRP discharges), compounding into **106 and 86 avoidable readmissions**—the #1 and #2 single-condition burdens in the nation (**239 total avoidable readmissions** across all evaluated conditions).
+  * **High-Volume Compounding (`Adventhealth Orlando, FL`):** Posts moderate ERRs (`1.145` in Heart Failure; `1.141` in Pneumonia) across massive cohorts (`3,487` and `3,588` HRRP discharges), compounding into **106 and 86 avoidable readmissions**, the #1 and #2 single-condition burdens in the nation (**239 total avoidable readmissions** across all evaluated conditions).
   * **High-Severity / Mid-Volume (`Maimonides Medical Center, NY`):** At less than a third of Adventhealth's Pneumonia volume (`975` discharges), its severe **1.3011 ERR** (`23.7%` predicted vs. `18.2%` expected) generates **53 avoidable readmissions**.
   * **Recurring Dual-Condition Outlier (`Oroville Hospital, CA`):** Holds the worst national ERR for both **Heart Failure (`1.3606`, `+6.94%` rate deviation)** and **COPD (`1.2545`, `+5.29%` rate deviation)**.
-  * **Low-Volume Extreme Outlier (`Fairfield Medical Center, OH`):** Records the dataset's highest single ERR (**1.6297** in Hip & Knee Replacement), but across only `23` discharges—representing a localized clinical anomaly rather than mass patient volume.
+  * **Low-Volume Extreme Outlier (`Fairfield Medical Center, OH`):** Records the dataset's highest single ERR (**1.6297** in Hip & Knee Replacement), but across only `23` discharges, representing a localized clinical anomaly rather than mass patient volume.
 
 ```html
 <p align="center">
@@ -177,7 +173,7 @@ Diagnostic analysis separates **high-volume systemic burden** from **isolated ou
 
 * **Question:** Which states carry the greatest readmission burden, and which hospitals fail across multiple conditions simultaneously?
 * **Key Findings:**
-  * **Northeast Systemic Elevation (`MA` & `NJ`):** **Massachusetts (`1.0350` avg ERR)** and **New Jersey (`1.0258` avg ERR)** record the highest state-level readmission ratios nationally, with **~64% of evaluated hospital-condition lines actively penalized**—contrasting sharply with **Utah and Idaho (`~0.94` avg ERR; `~17%` penalized)**.
+  * **Northeast Systemic Elevation (`MA` & `NJ`):** **Massachusetts (`1.0350` avg ERR)** and **New Jersey (`1.0258` avg ERR)** record the highest state-level readmission ratios nationally, with **~64% of evaluated hospital-condition lines actively penalized**, contrasting sharply with **Utah and Idaho (`~0.94` avg ERR; `~17%` penalized)**.
   * **High-Cost Financial Amplification (`California`):** Combines an elevated state ERR (`1.0103`, `55.23%` of `880` lines penalized) with the highest baseline Medicare reimbursement (**\$16,153.36** avg payment), driving the nation's highest state **Cost-Outcome Index (\$16,255.79)** and **1,206 avoidable readmissions** (second only to **Florida's 1,409**).
   * **Hospital-Wide Repeat Offenders:** **Adventhealth Orlando (FL)** is penalized across **all 6 tracked conditions** (`3,837` discharges, `1.1426` avg ERR), while **Winchester Hospital (MA)** and **St. Lucie Medical Center (FL)** fail on **5 of 5 evaluated conditions** with per-patient severity reaching `1.22` and `1.20` ERR.
 
@@ -187,7 +183,7 @@ Diagnostic analysis separates **high-volume systemic burden** from **isolated ou
 </p>
 ```
 
-**Business Implication:** Heavy clustering of multi-condition repeat offenders in **Massachusetts and Florida**—and high absolute avoidable counts in **FL, CA, NY, MA, and NJ**—indicates regional post-acute discharge and primary-care handoff gaps. Hospital-wide transitional care redesign in these five states offers substantially higher ROI than fragmented single-condition fixes.
+**Business Implication:** Heavy clustering of multi-condition repeat offenders in **Massachusetts and Florida**, along with high absolute avoidable counts in **FL, CA, NY, MA, and NJ**, indicates regional post-acute discharge and primary-care handoff gaps. Hospital-wide transitional care redesign in these five states offers substantially higher ROI than fragmented single-condition fixes.
 
 ---
 
@@ -197,10 +193,10 @@ Diagnostic analysis separates **high-volume systemic burden** from **isolated ou
 * **Key Findings:**
   * **National Statistical Independence ($r = -0.0313$):** Across all `10,032` hospital-condition pairs, Medicare reimbursement explains **less than 0.1% of ERR variance** ($r = -0.0313$, $p = 0.0017$; Spearman $\rho = -0.0124$, $p = 0.21$), confirming that higher spending does not reliably buy lower readmission rates.
   * **Condition Quadrant Separation:**
-    * **High Cost — Good Outcome (`CABG`):** At **\$41,361.06** volume-weighted payment (`3.4×` the \$12,010.63 national benchmark), CABG achieves the lowest ERR (`0.9957`), driven by standardized surgical protocols rather than spending alone.
-    * **High Cost — Poor Outcome (`Hip & Knee Replacement`):** The only condition above national baselines on both cost (**\$14,261.02**) and readmissions (**1.0037 ERR**)—and the **only condition showing a meaningful negative cost-ERR correlation** ($r = -0.1296$, $p < 0.0001$), where higher-reimbursed providers achieve measurably lower readmissions.
-    * **Commodity Core (`Heart Failure`, `Pneumonia`, `AMI`, `COPD`):** All four cluster tightly around `1.0015–1.0027` ERR despite payments ranging from `\$8,155` (COPD) to `\$10,651` (AMI).
-  * **Extreme Cost-Outcome Outliers:** Safety-net and urban teaching centers such as **Harris Health (TX; \$121,092 Heart Failure payment, `1.033` ERR, `10.2` RCOI)** and **John H. Stroger Jr. Hospital (IL; \$53.9K–\$65.5K across 4 conditions)** exhibit extreme Cost-Outcome Index scores driven by complex, high-acuity urban patient populations.
+    * **High Cost - Good Outcome (`CABG`):** At **\$41,361.06** volume-weighted payment (`3.4×` the \$12,010.63 national benchmark), CABG achieves the lowest ERR (`0.9957`), driven by standardized surgical protocols rather than spending alone.
+    * **High Cost - Poor Outcome (`Hip & Knee Replacement`):** The only condition above national baselines on both cost (**\$14,261.02**) and readmissions (**1.0037 ERR**), and the **only condition showing a meaningful negative cost-ERR correlation** ($r = -0.1296$, $p < 0.0001$), where higher-reimbursed providers achieve measurably lower readmissions.
+    * **Commodity Core (`Heart Failure`, `Pneumonia`, `AMI`, `COPD`):** All four cluster tightly around `1.0015-1.0027` ERR despite payments ranging from `\$8,155` (COPD) to `\$10,651` (AMI).
+  * **Extreme Cost-Outcome Outliers:** Safety-net and urban teaching centers such as **Harris Health (TX; \$121,092 Heart Failure payment, `1.033` ERR, `10.2` RCOI)** and **John H. Stroger Jr. Hospital (IL; \$53.9K-\$65.5K across 4 conditions)** exhibit extreme Cost-Outcome Index scores driven by complex, high-acuity urban patient populations.
 
 ```html
 <p align="center">
@@ -221,7 +217,7 @@ Diagnostic analysis separates **high-volume systemic burden** from **isolated ou
 | **Critical** | **Heart Failure (`4,834`)** and **Pneumonia (`4,421`)** drive **77.4%** of national avoidable readmissions, concentrated in high-volume hubs (`Adventhealth Orlando`, `Maimonides`, `South Shore`). | Deploy structured **72-hour post-discharge nurse follow-up and medication reconciliation** for HF and Pneumonia discharges at top-50 volume hospitals. | Reduce high-volume avoidable readmissions and reverse CMS HRRP reimbursement penalties. | 30-day condition ERR, avoidable readmission count, CMS penalty % reduction. |
 | **High** | **48.45% (`4,861`)** of hospital-condition lines are penalized, with multi-condition repeat offenders clustered in **MA (`64%` penalized)** and **FL (`1,409` avoidable cases)**. | Implement **hospital-wide transitional care bundles** (standardized discharge checklists + PCP handoffs) across facilities failing `>= 4` HRRP conditions. | Eliminate systemic cross-departmental discharge failures rather than treating single conditions in isolation. | Number of penalized conditions per hospital, state average ERR (`MA`, `NJ`, `FL`). |
 | **High** | **Hip & Knee Replacement** is the sole **High-Cost / Poor-Outcome** condition (`1.0037` ERR, `1.6297` max) and the only condition with a cost-outcome slope ($r = -0.1296$). | Audit care pathways separating top-quartile vs. bottom-quartile Hip & Knee programs (e.g., pre-hab, physical therapy, home-health bundles). | Improve orthopedic surgical recovery consistency and eliminate extreme `> 1.30` ERR outliers. | Hip & Knee ERR distribution, Cost-Outcome Index (`< 1.10` target). |
-| **Medium** | High-cost urban centers (`Harris Health`, `Stroger Hospital`) post extreme **Cost-Outcome Index** scores (`4.0–10.2` RCOI) due to high baseline payments. | Pair **Cost-Outcome Index** screening with safety-net / teaching-hospital peer grouping before triggering financial audits. | Distinguish true billing/process inefficiency from high-acuity disproportionate-share hospital (DSH) case complexity. | Peer-adjusted RCOI, excess payment per non-penalized discharge. |
+| **Medium** | High-cost urban centers (`Harris Health`, `Stroger Hospital`) post extreme **Cost-Outcome Index** scores (`4.0-10.2` RCOI) due to high baseline payments. | Pair **Cost-Outcome Index** screening with safety-net / teaching-hospital peer grouping before triggering financial audits. | Distinguish true billing/process inefficiency from high-acuity disproportionate-share hospital (DSH) case complexity. | Peer-adjusted RCOI, excess payment per non-penalized discharge. |
 
 [Back to Table of Contents](#table-of-contents)
 
@@ -229,9 +225,9 @@ Diagnostic analysis separates **high-volume systemic burden** from **isolated ou
 
 ## 7. Limitations & Further Investigation
 
-1. **Cross-Sectional Administrative Aggregation:** CMS HRRP and inpatient payment files report facility-level averages over a multi-year performance window (`July 2021 – June 2024`) without patient-level timestamps, preventing longitudinal survival modeling or individual patient comorbidity tracking.
+1. **Cross-Sectional Administrative Aggregation:** CMS HRRP and inpatient payment files report facility-level averages over a multi-year performance window (`July 2021 - June 2024`) without patient-level timestamps, preventing longitudinal survival modeling or individual patient comorbidity tracking.
 2. **CMS Low-Volume Suppression (`<25` Cases):** `3,683` rows in `readmissions_clean` (and corresponding joins in `combined_master`) carry valid `ERR` values but suppressed `hrrp_discharges` (`discharge_data_status = 'Suppressed'`), meaning national avoidable readmission totals (`11,964`) represent a conservative lower bound across reportable-volume cohorts.
-3. **Lack of Structural Hospital Covariates:** Public payment files do not explicitly flag teaching status, Disproportionate Share Hospital (DSH) safety-net status, or regional wage-index adjustments—factors that elevate baseline Medicare payments at urban safety-net centers (`Harris Health`, `John H. Stroger Jr. Hospital`) independently of clinical efficiency.
+3. **Lack of Structural Hospital Covariates:** Public payment files do not explicitly flag teaching status, Disproportionate Share Hospital (DSH) safety-net status, or regional wage-index adjustments, factors that elevate baseline Medicare payments at urban safety-net centers (`Harris Health`, `John H. Stroger Jr. Hospital`) independently of clinical efficiency.
 
 ### Areas for Further Investigation
 
@@ -239,7 +235,7 @@ Diagnostic analysis separates **high-volume systemic burden** from **isolated ou
 | :--- | :--- | :--- |
 | **Safety-Net & Wage-Index Adjustment** | CMS Impact File (DSH index, teaching status, geographic wage index) | Normalize `avg_medicare_payment` so cost-outcome comparisons control for regional labor costs and indigent-care supplements. |
 | **Post-Acute Care Transition Linkage** | Skilled Nursing Facility (SNF) & Home Health utilization rates by CCN | Test whether regional readmission gaps (`MA`/`NJ` vs. `UT`/`ID`) correlate with post-acute discharge destinations. |
-| **Multi-Year HRRP Penalty Trajectory** | Historical CMS HRRP files (`FY 2021 – FY 2026`) | Track whether repeat offenders improve after initial CMS payment penalties or remain structurally penalized year-over-year. |
+| **Multi-Year HRRP Penalty Trajectory** | Historical CMS HRRP files (`FY 2021 - FY 2026`) | Track whether repeat offenders improve after initial CMS payment penalties or remain structurally penalized year-over-year. |
 
 [Back to Table of Contents](#table-of-contents)
 
