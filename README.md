@@ -152,19 +152,20 @@ html
 
 ### 5.2 Hospital-Level Outliers & Volume-Adjusted Patient Impact
 
-* **Question:** Which individual hospitals rank worst on `ERR`, and how does that list change when ranked by absolute avoidable readmissions?
-* **Key Findings:**
-  * **High-Volume Compounding (`Adventhealth Orlando, FL`):** Posts moderate ERRs (`1.145` in Heart Failure; `1.141` in Pneumonia) across massive cohorts (`3,487` and `3,588` HRRP discharges), compounding into **106 and 86 avoidable readmissions**, the #1 and #2 single-condition burdens in the nation (**239 total avoidable readmissions** across all evaluated conditions).
-  * **High-Severity / Mid-Volume (`Maimonides Medical Center, NY`):** At less than a third of Adventhealth's Pneumonia volume (`975` discharges), its severe **1.3011 ERR** (`23.7%` predicted vs. `18.2%` expected) generates **53 avoidable readmissions**.
-  * **Recurring Dual-Condition Outlier (`Oroville Hospital, CA`):** Holds the worst national ERR for both **Heart Failure (`1.3606`, `+6.94%` rate deviation)** and **COPD (`1.2545`, `+5.29%` rate deviation)**.
-  * **Low-Volume Extreme Outlier (`Fairfield Medical Center, OH`):** Records the dataset's highest single ERR (**1.6297** in Hip & Knee Replacement), but across only `23` discharges, representing a localized clinical anomaly rather than mass patient volume.
+- **Question:** Which individual hospitals rank worst on `ERR`, and how does that list change when ranked by absolute avoidable readmissions?
+- **Key Findings:**
+  - **Sort-Driven Ranking Shift (`Est. Avoidable Readmissions` vs. `ERR`):** Sorting the top table by **Est. Avoidable Readmissions** surfaces high-volume **Heart Failure** and **Pneumonia** facilities (`45-106` avoidable readmissions), whereas sorting the bottom table by **ERR** shifts the top rows entirely to **Hip & Knee Replacement (HKR)** programs (`1.510-1.583` ERR) with lower avoidable readmission counts (`2-8` cases).
+  - **High-Volume Compounding (`Adventhealth Orlando, FL`):** Posts moderate ERRs (`1.145` in Heart Failure; `1.141` in Pneumonia) across massive cohorts (`3,487` and `3,588` HRRP discharges), compounding into **106 and 86 avoidable readmissions**, the #1 and #2 single-condition burdens in the nation (**239 total avoidable readmissions** across all evaluated conditions).
+  - **High-Severity / Mid-Volume (`Maimonides Medical Center, NY`):** At less than a third of Adventhealth's Pneumonia volume (`975` discharges), its severe **1.3011 ERR** (`23.7%` predicted vs. `18.2%` expected) generates **53 avoidable readmissions**.
+  - **Recurring Dual-Condition Outlier (`Oroville Hospital, CA`):** Holds the worst national ERR for both **Heart Failure (`1.3606`, `+6.94%` rate deviation)** and **COPD (`1.2545`, `+5.29%` rate deviation)**.
+  - **Low-Volume Extreme Outlier (`Fairfield Medical Center, OH`):** Records the dataset's highest single ERR (**1.6297** in Hip & Knee Replacement), but across only `23` discharges, representing a localized clinical anomaly rather than mass patient volume.
 
-<p align="center">
-  <img src="images/top_hospitals_avoidable_readmissions.png" alt="Top Hospitals by Estimated Avoidable Readmissions and Rate Deviation" width="850">
+ <p align="center">
+  <img src="images/top_hospitals_ar_err.png" alt="Top Hospitals by Estimated Avoidable Readmissions and Rate Deviation" width="850">
 </p>
 
 
-**Business Implication:** Ranking hospitals solely by raw `ERR` surfaces low-volume statistical extremes like Fairfield Medical Center (`23` cases). Prioritizing interventions by **avoidable readmission count** directs care-transition funding to high-volume hubs like **Adventhealth Orlando, Maimonides Medical Center, South Shore Hospital (MA), and West Jersey Hospital (NJ)** where modest rate reductions prevent hundreds of repeat hospitalizations.
+**Business Implication:** Ranking hospitals solely by raw `ERR` surfaces low-volume statistical extremes like Fairfield Medical Center (`23` cases) or high-ERR surgical outliers such as Carle Bromenn Medical Center (`1.583` ERR, `8` avoidable readmissions). Prioritizing interventions by **avoidable readmission count** directs care-transition funding to high-volume hubs like **Adventhealth Orlando, Maimonides Medical Center, South Shore Hospital (MA), and West Jersey Hospital (NJ)** where modest rate reductions prevent hundreds of repeat hospitalizations.
 
 ---
 
