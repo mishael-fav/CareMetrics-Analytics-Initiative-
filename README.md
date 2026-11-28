@@ -6,7 +6,7 @@
 
 **Business context:** Evaluating 30-day excess hospital readmission burdens across six CMS-tracked conditions and testing whether higher Medicare reimbursement buys better clinical outcomes
 
-[CareMetrics SQL Pipeline](CareMetrics%20Final_SQL.sql) | [Data Acquisition & Audit Notebook](CareMetrics%20Analytics%20Initiative%20Project.ipynb) | [Power BI Executive Dashboard](hrrp%20dashboard%20backup.pdf) | [Data Dictionary](DATA_DICTIONARY.md)
+[CareMetrics SQL Pipeline](CareMetrics_Final.sql) | [Data Acquisition & Audit Notebook](CareMetrics_Analytics_Initiative_Project.ipynb) | [Power BI Executive Dashboard](hrrp_dashboard.pdf) | [Data Dictionary](caremetrics_data_dictionary.md)
 
 ## Table of Contents
 
@@ -79,7 +79,7 @@ combined_master (10,032 Hospital × Condition Pairs | 2,705 Hospitals | 51 Juris
 
 ### Data Dictionary (`combined_master` Master Analytical Table)
 
-*(For complete column definitions of `costs_clean` and `readmissions_clean`, see [DATA_DICTIONARY.md](DATA_DICTIONARY.md).)*
+*(For complete column definitions of `costs_clean` and `readmissions_clean`, see [DATA_DICTIONARY.md](caremetrics_data_dictionary.md).)*
 
 | Column Name | Data Type | Formula / Source Logic | Description |
 | :--- | :--- | :--- | :--- |
@@ -159,11 +159,10 @@ html
   * **Recurring Dual-Condition Outlier (`Oroville Hospital, CA`):** Holds the worst national ERR for both **Heart Failure (`1.3606`, `+6.94%` rate deviation)** and **COPD (`1.2545`, `+5.29%` rate deviation)**.
   * **Low-Volume Extreme Outlier (`Fairfield Medical Center, OH`):** Records the dataset's highest single ERR (**1.6297** in Hip & Knee Replacement), but across only `23` discharges, representing a localized clinical anomaly rather than mass patient volume.
 
-```html
 <p align="center">
   <img src="images/top_hospitals_avoidable_readmissions.png" alt="Top Hospitals by Estimated Avoidable Readmissions and Rate Deviation" width="850">
 </p>
-```
+
 
 **Business Implication:** Ranking hospitals solely by raw `ERR` surfaces low-volume statistical extremes like Fairfield Medical Center (`23` cases). Prioritizing interventions by **avoidable readmission count** directs care-transition funding to high-volume hubs like **Adventhealth Orlando, Maimonides Medical Center, South Shore Hospital (MA), and West Jersey Hospital (NJ)** where modest rate reductions prevent hundreds of repeat hospitalizations.
 
@@ -177,11 +176,10 @@ html
   * **High-Cost Financial Amplification (`California`):** Combines an elevated state ERR (`1.0103`, `55.23%` of `880` lines penalized) with the highest baseline Medicare reimbursement (**\$16,153.36** avg payment), driving the nation's highest state **Cost-Outcome Index (\$16,255.79)** and **1,206 avoidable readmissions** (second only to **Florida's 1,409**).
   * **Hospital-Wide Repeat Offenders:** **Adventhealth Orlando (FL)** is penalized across **all 6 tracked conditions** (`3,837` discharges, `1.1426` avg ERR), while **Winchester Hospital (MA)** and **St. Lucie Medical Center (FL)** fail on **5 of 5 evaluated conditions** with per-patient severity reaching `1.22` and `1.20` ERR.
 
-```html
 <p align="center">
   <img src="images/geographic_readmission_burden.png" alt="U.S. State-Level Avoidable Readmissions and Condition ERR Heatmap" width="850">
 </p>
-```
+
 
 **Business Implication:** Heavy clustering of multi-condition repeat offenders in **Massachusetts and Florida**, along with high absolute avoidable counts in **FL, CA, NY, MA, and NJ**, indicates regional post-acute discharge and primary-care handoff gaps. Hospital-wide transitional care redesign in these five states offers substantially higher ROI than fragmented single-condition fixes.
 
@@ -198,11 +196,10 @@ html
     * **Commodity Core (`Heart Failure`, `Pneumonia`, `AMI`, `COPD`):** All four cluster tightly around `1.0015-1.0027` ERR despite payments ranging from `\$8,155` (COPD) to `\$10,651` (AMI).
   * **Extreme Cost-Outcome Outliers:** Safety-net and urban teaching centers such as **Harris Health (TX; \$121,092 Heart Failure payment, `1.033` ERR, `10.2` RCOI)** and **John H. Stroger Jr. Hospital (IL; \$53.9K-\$65.5K across 4 conditions)** exhibit extreme Cost-Outcome Index scores driven by complex, high-acuity urban patient populations.
 
-```html
 <p align="center">
   <img src="images/cost_vs_outcome_matrix.png" alt="Avg Medicare Payment vs. Excess Readmission Ratio Scatter and Cost-Outcome Index Distribution" width="850">
 </p>
-```
+
 
 **Business Implication:** Because excess Medicare spending fails to reduce readmissions across 5 of the 6 tracked conditions, hospital leadership should pivot from increasing inpatient expenditure to **auditing clinical discharge workflows and post-acute follow-up protocols**. Conversely, **Hip & Knee Replacement** warrants targeted benchmarking of high-performing surgical bundles to understand why higher-reimbursed programs achieve lower readmission rates.
 
@@ -245,11 +242,11 @@ html
 
 | Deliverable | Description |
 | :--- | :--- |
-| [Data Acquisition & Quality Audit Notebook](CareMetrics%20Analytics%20Initiative%20Project.ipynb) | Python (`pandas`, `numpy`) ingestion of `145,879` inpatient DRG rows and `18,330` HRRP rows, 6-digit CCN zero-padding, and CMS privacy-suppression audit |
-| [Analytical SQL Pipeline](CareMetrics%20Final_SQL.sql) | T-SQL DRG-to-condition grain resolution (`combined_master`), national condition profiling, hospital rankings, repeat-offender detection, and Cost-Outcome matrix |
-| [Power BI Executive Dashboard](hrrp%20dashboard%20backup.pdf) | 3-page interactive Power BI report covering **Executive Overview**, **Readmission Burden Analysis**, and **Cost & Outcome Analysis** |
-| [Data Dictionary](DATA_DICTIONARY.md) | Complete table lineage, grain specifications, and column-by-column definitions for `costs_clean`, `readmissions_clean`, and `combined_master` |
-| [Processed Analytical Datasets](combined_master_latest.csv) | Cleaned source extracts (`costs_clean.csv`, `readmissions_clean.csv`) and final joined analytical table (`combined_master_latest.csv`) |
+| [Data Acquisition & Quality Audit Notebook](note/CareMetrics_Analytics_Initiative_Project.ipynb) | Python (`pandas`, `numpy`) ingestion of `145,879` inpatient DRG rows and `18,330` HRRP rows, 6-digit CCN zero-padding, and CMS privacy-suppression audit |
+| [Analytical SQL Pipeline](note/CareMetrics_SQL.sql) | T-SQL DRG-to-condition grain resolution (`combined_master`), national condition profiling, hospital rankings, repeat-offender detection, and Cost-Outcome matrix |
+| [Power BI Executive Dashboard](note/hrrp_dashboard.pdf) | 3-page interactive Power BI report covering **Executive Overview**, **Readmission Burden Analysis**, and **Cost & Outcome Analysis** |
+| [Data Dictionary](data/caremetrics_data_dictionary.md) | Complete table lineage, grain specifications, and column-by-column definitions for `costs_clean`, `readmissions_clean`, and `combined_master` |
+| [Processed Analytical Datasets](data/combined_master_latest.csv) | Cleaned source extracts (`costs_clean.csv`, `readmissions_clean.csv`) and final joined analytical table (`combined_master_latest.csv`) |
 
 **Primary tools:** Python (`pandas`, `numpy`), Microsoft SQL Server (T-SQL), Power BI
 
