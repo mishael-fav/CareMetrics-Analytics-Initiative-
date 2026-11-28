@@ -178,7 +178,7 @@ html
   * **Hospital-Wide Repeat Offenders:** **Adventhealth Orlando (FL)** is penalized across **all 6 tracked conditions** (`3,837` discharges, `1.1426` avg ERR), while **Winchester Hospital (MA)** and **St. Lucie Medical Center (FL)** fail on **5 of 5 evaluated conditions** with per-patient severity reaching `1.22` and `1.20` ERR.
 
 <p align="center">
-  <img src="images/geographic_readmission_burden.png" alt="U.S. State-Level Avoidable Readmissions and Condition ERR Heatmap" width="850">
+  <img src="images/geographic_readmission_burden.png" alt="U.S. State-Level Avoidable Readmissions and Condition ERR Heatmap" width="900">
 </p>
 
 
