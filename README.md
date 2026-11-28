@@ -6,7 +6,7 @@
 
 **Business context:** Evaluating 30-day excess hospital readmission burdens across six CMS-tracked conditions and testing whether higher Medicare reimbursement buys better clinical outcomes
 
-[CareMetrics SQL Pipeline](CareMetrics_Final.sql) | [Data Acquisition & Audit Notebook](CareMetrics_Analytics_Initiative_Project.ipynb) | [Power BI Executive Dashboard](hrrp_dashboard.pdf) | [Data Dictionary](caremetrics_data_dictionary.md)
+[CareMetrics SQL Pipeline](note/CareMetrics_Final.sql) | [Data Acquisition & Audit Notebook](note/CareMetrics_Analytics_Initiative_Project.ipynb) | [Power BI Executive Dashboard](note/hrrp_dashboard.pdf) | [Data Dictionary](data/caremetrics_data_dictionary.md)
 
 ## Table of Contents
 
@@ -79,7 +79,7 @@ combined_master (10,032 Hospital × Condition Pairs | 2,705 Hospitals | 51 Juris
 
 ### Data Dictionary (`combined_master` Master Analytical Table)
 
-*(For complete column definitions of `costs_clean` and `readmissions_clean`, see [DATA_DICTIONARY.md](caremetrics_data_dictionary.md) )*
+*(For complete column definitions of `costs_clean` and `readmissions_clean`, see [DATA_DICTIONARY.md](data/caremetrics_data_dictionary.md) )*
 
 | Column Name | Data Type | Formula / Source Logic | Description |
 | :--- | :--- | :--- | :--- |
