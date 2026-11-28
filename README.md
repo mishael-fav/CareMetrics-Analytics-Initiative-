@@ -177,9 +177,6 @@ html
   * **High-Cost Financial Amplification (`California`):** Combines an elevated state ERR (`1.0103`, `55.23%` of `880` lines penalized) with the highest baseline Medicare reimbursement (**\$16,153.36** avg payment), driving the nation's highest state **Cost-Outcome Index (\$16,255.79)** and **1,206 avoidable readmissions** (second only to **Florida's 1,409**).
   * **Hospital-Wide Repeat Offenders:** **Adventhealth Orlando (FL)** is penalized across **all 6 tracked conditions** (`3,837` discharges, `1.1426` avg ERR), while **Winchester Hospital (MA)** and **St. Lucie Medical Center (FL)** fail on **5 of 5 evaluated conditions** with per-patient severity reaching `1.22` and `1.20` ERR.
 
-<p align="center">
-  <img src="images/geographic_readmission_burden.png" alt="U.S. State-Level Avoidable Readmissions and Condition ERR Heatmap" width="900">
-</p>
 
 ![Geographic_readmission_burden](images/geographic_readmission_burden.png)
 
