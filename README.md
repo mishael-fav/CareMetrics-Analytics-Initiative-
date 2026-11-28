@@ -79,7 +79,7 @@ combined_master (10,032 Hospital × Condition Pairs | 2,705 Hospitals | 51 Juris
 
 ### Data Dictionary (`combined_master` Master Analytical Table)
 
-*(For complete column definitions of `costs_clean` and `readmissions_clean`, see [DATA_DICTIONARY.md](caremetrics_data_dictionary.md).)*
+*(For complete column definitions of `costs_clean` and `readmissions_clean`, see [DATA_DICTIONARY.md](caremetrics_data_dictionary.md))*
 
 | Column Name | Data Type | Formula / Source Logic | Description |
 | :--- | :--- | :--- | :--- |
