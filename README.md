@@ -6,7 +6,7 @@
 
 **Business context:** Evaluating 30-day excess hospital readmission burdens across six CMS-tracked conditions and testing whether higher Medicare reimbursement buys better clinical outcomes
 
-[CareMetrics SQL Pipeline](note/CareMetrics_Final.sql) | [Data Acquisition & Audit Notebook](note/CareMetrics_Analytics_Initiative_Project.ipynb) | [Power BI Executive Dashboard](note/hrrp_dashboard.pdf) | [Data Dictionary](data/caremetrics_data_dictionary.md)
+[CareMetrics SQL Pipeline](note/CareMetrics_SQL.sql) | [Data Acquisition & Audit Notebook](note/CareMetrics_Analytics_Initiative_Project.ipynb) | [Power BI Executive Dashboard](note/hrrp_dashboard.pdf) | [Data Dictionary](data/caremetrics_data_dictionary.md)
 
 ## Table of Contents
 
