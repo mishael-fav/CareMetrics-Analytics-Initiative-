@@ -180,6 +180,7 @@ html
 <p align="center">
   <img src="images/geographic_readmission_burden.png" alt="U.S. State-Level Avoidable Readmissions and Condition ERR Heatmap" width="900">
 </p>
+
 ![Geographic_readmission_burden](images/geographic_readmission_burden.png)
 
 **Business Implication:** Heavy clustering of multi-condition repeat offenders in **Massachusetts and Florida**, along with high absolute avoidable counts in **FL, CA, NY, MA, and NJ**, indicates regional post-acute discharge and primary-care handoff gaps. Hospital-wide transitional care redesign in these five states offers substantially higher ROI than fragmented single-condition fixes.
