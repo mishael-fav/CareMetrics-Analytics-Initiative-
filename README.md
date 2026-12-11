@@ -243,7 +243,7 @@ html
 | :--- | :--- |
 | [Data Acquisition & Quality Audit Notebook](note/CareMetrics_Analytics_Initiative_Project.ipynb) | Python (`pandas`, `numpy`) ingestion of `145,879` inpatient DRG rows and `18,330` HRRP rows, 6-digit CCN zero-padding, and CMS privacy-suppression audit |
 | [Analytical SQL Pipeline](note/CareMetrics_SQL.sql) | T-SQL DRG-to-condition grain resolution (`combined_master`), national condition profiling, hospital rankings, repeat-offender detection, and Cost-Outcome matrix |
-| [Power BI Executive Dashboard](note/hrrp_dashboard.pdf) | 3-page interactive Power BI report covering **Executive Overview**, **Readmission Burden Analysis**, and **Cost & Outcome Analysis** |
+| [Power BI Executive Dashboard](note/hrrp_dashboard_Single.pdf) | 3-page interactive Power BI report covering **Executive Overview**, **Readmission Burden Analysis**, and **Cost & Outcome Analysis** |
 | [Data Dictionary](data/caremetrics_data_dictionary.md) | Complete table lineage, grain specifications, and column-by-column definitions for `costs_clean`, `readmissions_clean`, and `combined_master` |
 | [Processed Analytical Datasets](data/combined_master_latest.csv) | Cleaned source extracts (`costs_clean.csv`, `readmissions_clean.csv`) and final joined analytical table (`combined_master_latest.csv`) |
 
